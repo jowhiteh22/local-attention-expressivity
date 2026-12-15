@@ -29,8 +29,8 @@ Read the sections in order. Each builds on the previous one.
 
 | Path | What it holds |
 |---|---|
-| `src/` | Documented PyTorch implementation of global, k-local, and hybrid attention |
-| `experiments/` | Small CPU experiment reproducing the paper's formal-language results |
+| `src/` | `local_attention.py` (documented PyTorch masks, attention, recognizer) and `PSEUDOCODE.md` |
+| `experiments/` | Small CPU experiment reproducing the paper's formal-language results (see its README) |
 | `docs/` | The interactive explorer (served by GitHub Pages) |
 | `notebooks/` | Guided activity notebook (runs in Colab) |
 | `figures/` | Diagrams and result plots used in this README |
