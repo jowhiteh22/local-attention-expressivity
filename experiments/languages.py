@@ -1,4 +1,12 @@
-"""Formal languages from the paper's Section 5.1 (alphabet {a,b,c}) with balanced samplers.
+"""The "languages" (yes/no string-recognition tasks) used in the experiment.
+
+A *formal language* here is just a rule that says which strings are "in" and which are "out",
+for example "strings ending in a". The model must learn the rule from examples, then prove it
+learned the rule (not a shortcut) by getting long strings it has never seen right.
+
+For each language we write (1) an exact checker, e.g. ends_a(w), and (2) a sampler that builds
+a random string that is IN (label 1) or OUT (label 0) the language, so training data is 50/50.
+Which logic fragment each language belongs to (LTL[Y], LTL[P], LTL[P,Y]) comes from the paper's Section 5.1.
 
 Each language has  sample(length, label, rng) -> list[int]  returning a string of exactly that
 length that is (label=1) in / (label=0) not in the language, or None if impossible.

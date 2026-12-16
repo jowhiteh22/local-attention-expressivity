@@ -1,5 +1,13 @@
 """Reproduce the paper's formal-language experiment (Section 5) at laptop scale.
 
+What this script does, in plain words:
+  1. For each language and each attention type (global / local / hybrid), build a small transformer.
+  2. Train it to say "in the language" / "not in the language" on SHORT strings (length 1-40).
+  3. Test it on much LONGER strings (50-500) it has never seen. Only a model that learned the real
+     rule gets these right; a model that memorized a length-specific trick falls to ~50% (a coin flip).
+  4. Save accuracies to results.json. make_figures.py turns that file into the plots.
+
+
 Train on strings of length <= 40, test on lengths 41..500 (length generalization),
 for global-only, 1-local-only, and hybrid (half 1-local + half global) transformers, no positional encoding.
 
