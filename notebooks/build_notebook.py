@@ -85,7 +85,7 @@ except NotImplementedError:
     print("⬜ fill in local_mask above, then re-run this cell")
 """)
 md("""
-<details><summary>Show solution</summary>
+<details><summary>Solution explained</summary>
 
 ```python
 def local_mask(n, k):
@@ -166,7 +166,7 @@ print(f"The global head's gap first falls below the 8-bit step at about N = {cro
 md("""
 ✏️ **Exercise 2 (answer in your head or on paper).** At what length does the global head's gap fall below one 8-bit step? Does the 1-local head ever have this problem? *Why?*
 
-<details><summary>Show answer</summary>
+<details><summary>Answer explained</summary>
 The gap is roughly 1/N, so it drops below 1/255 around N ≈ 250 (your exact crossing depends on the random prefix). The 1-local head reads exactly one token, so its softmax weight is exactly 1 at any length: it simply **copies** the previous token. There is nothing to dilute.
 </details>
 
