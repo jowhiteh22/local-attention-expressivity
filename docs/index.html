@@ -222,7 +222,7 @@ a{color:var(--acc)}
 <section class="panel" id="p4">
  <div class="card">
   <h2>4 · Results: does it really work that way?</h2>
-  <div class="plain"><b class="t">In plain English.</b> We trained small transformers (no positional encodings) on strings up to length 40, then tested on lengths up to 500. A model that learned the real rule stays at 100% on long strings; a model that cannot stays near 50% (a coin flip). <b>Columns</b> = model types (“k=4” means a window of 4). <b>Rows</b> = rules. Green = learned it.</div>
+  <div class="plain"><b class="t">In plain English.</b> We trained small transformers (no positional encodings) on strings up to length 40, then tested on lengths up to 500. A model that learned the real rule stays at 100% on long strings; a model that cannot stays near 50% (a coin flip). <b>The paper</b> ran this same test with much bigger runs (5-layer models, 1,000,000 training steps, 15 runs per setting). <b>Ours</b> is a small version (2 layers, 1,500 steps, 2 seeds), so treat it as a quick check that the pattern shows up, not an exact copy of the paper’s tables. <b>Columns</b> = model types (“k=4” means a window of 4). <b>Rows</b> = rules. Green = learned it.</div>
   <div class="task"><b class="t">Try this</b>
    <ol>
     <li>Find the row where <i>only</i> the hybrid column is green. <span class="expect">That rule needs both P and Y.</span></li>
@@ -367,7 +367,7 @@ const LANGS=[
  {name:'“Repeated ab”  (ab)*', frag:'PY', mean:'Accept only strings like ab, abab, ababab (and the empty string).', m:w=>/^(ab)*$/.test(w), f:'definable in LTL[P,Y] (paper Thm 2.7: its minimal DFA avoids the forbidden configuration)', yes:'ababab',no:'ababba',
   why:'Alternating a, b, a, b… needs each position to check its immediate predecessor (Y) and to know it is at the start or the end of the string (P). It is the paper’s depth-1 bounded Dyck language, a representative LTL[P,Y] example; depth 2 is not.', hi:w=>{const out=[];for(let i=0;i<w.length;i++){if(w[i]===(i%2?'b':'a'))out.push(i)}return out}},
  {name:'“Balanced a…b, nesting ≤ 2”  (a(ab)*b)*', frag:'S', mean:'Treat a as “(” and b as “)”. Accept balanced strings nested at most 2 deep, like aabb or abab.', m:dyck2, f:'needs full LTL[S] (star-free, beyond LTL[P,Y])', yes:'aabbab',no:'aaabbb',
-  why:'Counting nesting depth up to 2 is star-free but outside LTL[P,Y]: its minimal DFA contains the forbidden configuration of the paper’s Fig. 1. In the paper no tested model generalized perfectly; hybrid got the closest partial results.', hi:()=>[]},
+  why:'Counting nesting depth up to 2 is star-free but outside LTL[P,Y]: its minimal DFA contains the forbidden configuration of the paper’s Fig. 1. In the paper, without positional encodings, no tested model generalized perfectly on it; hybrid got the closest partial results.', hi:()=>[]},
 ];
 const THEORY={P:{g:1,l:0,h:1},Y:{g:0,l:1,h:1},PY:{g:0,l:0,h:1},S:{g:0,l:0,h:0}};
 LANGS.forEach((l,i)=>$('#lang3').appendChild(el('option',{value:i},l.name)));

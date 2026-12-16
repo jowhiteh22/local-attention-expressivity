@@ -1,7 +1,8 @@
 # Pseudocode: masked attention with global, local, and hybrid heads
 
-The only thing that changes between global, local, and hybrid attention is **the mask M of each head**.
-Everything else is standard scaled dot-product attention (paper §3.2, Eqs. 5-12).
+A step-by-step recipe you could implement in any language. The comments after `#` explain each line in plain words.
+
+The only thing that changes between global, local, and hybrid attention is **the mask M of each head**: a table of yes/no that says which earlier tokens a token may read. Everything else is standard attention (paper section 3.2, Eqs. 5 to 12).
 
 ## Masks (paper Eqs. 10-11)
 
