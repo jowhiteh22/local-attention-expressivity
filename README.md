@@ -402,7 +402,6 @@ Think it through before opening the answer.
 | [`notebooks/`](notebooks/) | The guided notebook (`build_notebook.py` regenerates it) |
 | [`paper/`](paper/) | `walkthrough.md` (deeper explanation) and `CITATION.md` |
 | [`figures/`](figures/) | Result plots and explorer screenshots |
-| [`script/`](script/) | The 15-minute two-person presentation script |
 
 ```bash
 pip install -r requirements.txt
