@@ -10,7 +10,7 @@ Presenters: Jordan Whitehouse and Jacqueline Huang.
 | **Interactive explorer** | [`docs/index.html`](docs/index.html). Live at **https://jowhiteh22.github.io/local-attention-expressivity/** once GitHub Pages is on. You can also open the file in any browser. |
 | **Guided notebook** | [`notebooks/local_attention_guided.ipynb`](notebooks/local_attention_guided.ipynb) ([open in Colab](https://colab.research.google.com/github/jowhiteh22/local-attention-expressivity/blob/main/notebooks/local_attention_guided.ipynb)) |
 | **Deeper walkthrough** | [`paper/walkthrough.md`](paper/walkthrough.md): the paper's argument step by step, with worked examples |
-| **Video presentation** | _link added after recording_ |
+| **Video presentation** | [15-minute talk on YouTube](https://youtu.be/fBoI_iolSus) |
 | **The paper** | [ACL Anthology](https://aclanthology.org/2026.acl-long.1739/) · [arXiv:2605.00768](https://arxiv.org/abs/2605.00768) |
 
 **How to read this page.** Go in order. Each section uses only what came before it. A short glossary is at the end if a word is new. Anything that is *our* work or *our* opinion, and not the paper's, is labeled **(ours)**.
